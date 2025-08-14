@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD IPA - Eksperimen Sel Punca</title>
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #a2d2ff;
+            --secondary: #ffc8dd;
+            --accent: #cdb4db;
+            --text: #333;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #a7c4bc;
+            --warning: #ffd166;
+            --danger: #ef476f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Inter', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            background-image: radial-gradient(circle at 10% 20%, rgba(162, 210, 255, 0.1) 0%, rgba(255, 200, 221, 0.1) 90%);
+        }
+        
+        /* LKPD Container */
+        .lkpd-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+        
+        /* Header Styles */
+        .lkpd-header {
+            background-color: var(--primary);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px dashed white;
+            position: relative;
+        }
+        
+        .lkpd-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+        
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 2px solid white;
+        }
+        
+        .info-item {
+            text-align: left;
+        }
+        
+        .info-item strong {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+        
+        .info-item span {
+            display: inline-block;
+            padding: 5px 10px;
+            background: white;
+            border-radius: 5px;
+            margin-top: 5px;
+            width: 100%;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        /* Content Sections */
+        .lkpd-content {
+            padding: 25px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .section h2 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section h2::before {
+            content: "•";
+            margin-right: 10px;
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        /* Experiment Sections */
+        .experiment {
+            background: rgba(162, 210, 255, 0.1);
+            border: 1px dashed var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .experiment h3 {
+            color: var(--dark);
+            background: var(--primary);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Image Styles */
+        .diagram-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .diagram {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border: 2px solid white;
+            transition: transform 0.3s;
+        }
+        
+        .diagram:hover {
+            transform: scale(1.02);
+        }
+        
+        .diagram-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        /* Pros & Cons */
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .pros, .cons {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .pros {
+            background: rgba(167, 196, 188, 0.2);
+            border: 1px solid var(--success);
+        }
+        
+        .cons {
+            background: rgba(239, 71, 111, 0.1);
+            border: 1px solid var(--danger);
+        }
+        
+        .pros h4, .cons h4 {
+            text-align: center;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid;
+        }
+        
+        .pros h4 {
+            color: var(--success);
+            border-color: var(--success);
+        }
+        
+        .cons h4 {
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+        
+        .pros ul, .cons ul {
+            padding-left: 20px;
+        }
+        
+        .pros li, .cons li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .pros li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .cons li::before {
+            content: "✗";
+            color: var(--danger);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        /* Footer */
+        .lkpd-footer {
+            background-color: var(--primary);
+            padding: 20px;
+            text-align: center;
+            border-top: 3px dashed white;
+            font-size: 0.9rem;
+        }
+        
+        .references {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .references h4 {
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .references ul {
+            list-style-type: none;
+        }
+        
+        .references li {
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .references li::before {
+            content: "🔗";
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+            border: 2px solid white;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            
+            .lkpd-container {
+                box-shadow: none;
+                border-radius: 0;
+                border: none;
+            }
+            
+            .back-to-top {
+                display: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section {
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+        .section:nth-child(6) { animation-delay: 0.6s; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+        
+        /* Decorative Elements */
+        .corner {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--accent);
+            opacity: 0.5;
+        }
+        
+        .corner-tl {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+            border-radius: 15px 0 0 0;
+        }
+        
+        .corner-tr {
+            top: 10px;
+            right: 10px;
+            border-left: none;
+            border-bottom: none;
+            border-radius: 0 15px 0 0;
+        }
+        
+        .corner-bl {
+            bottom: 10px;
+            left: 10px;
+            border-right: none;
+            border-top: none;
+            border-radius: 0 0 0 15px;
+        }
+        
+        .corner-br {
+            bottom: 10px;
+            right: 10px;
+            border-left: none;
+            border-top: none;
+            border-radius: 0 0 15px 0;
+        }
+        
+        /* Tooltip for images */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--dark);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="lkpd-container">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        
+        <!-- Header Section -->
+        <header class="lkpd-header">
+            <h1>LKPD IPA – Eksperimen Sel Punca: Harapan & Tantangan</h1>
+            
+            <div class="student-info">
+                <div class="info-item">
+                    <strong>Nama:</strong>
+                    <span contenteditable="true">Fadhil Khaerul Anam</span>
+                </div>
+                <div class="info-item">
+                    <strong>Kelas:</strong>
+                    <span contenteditable="true">8D</span>
+                </div>
+                <div class="info-item">
+                    <strong>Mata Pelajaran:</strong>
+                    <span>IPA</span>
+                </div>
+                <div class="info-item">
+                    <strong>Tanggal:</strong>
+                    <span contenteditable="true">[Tanggal Pengumpulan]</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="lkpd-content">
+            <section class="section">
+                <h2>Pendahuluan</h2>
+                <p>Sel punca (stem cell) adalah sel yang belum terspesialisasi dan memiliki kemampuan unik untuk berkembang menjadi berbagai jenis sel dalam tubuh. Sel ini menjadi fokus utama riset medis karena potensinya dalam pengobatan regeneratif, terapi penyakit degeneratif, dan pemahaman perkembangan manusia.</p>
+                
+                <div class="diagram-container">
+                    <div class="tooltip">
+                        <img src="https://via.placeholder.com/400x250.png?text=Ilustrasi+Sel+Punca" alt="Ilustrasi Sel Punca" class="diagram">
+                        <span class="tooltiptext">Gambar ilustrasi sel punca yang belum terdiferensiasi</span>
+                    </div>
+                    <p class="diagram-caption">Gambar 1: Ilustrasi sel punca dan potensi diferensiasinya</p>
+                </div>
+                
+                <p>Penelitian sel punca membuka kemungkinan untuk mengganti sel-sel yang rusak akibat penyakit atau cedera, seperti Parkinson, diabetes, atau cedera tulang belakang. Namun, teknologi ini juga membawa tantangan etika dan teknis yang perlu dipertimbangkan.</p>
+            </section>
+            
+            <section class="section">
+                <h2>Eksperimen 1 – Universitas Jember</h2>
+                
+                <div class="experiment">
+                    <h3>Sel Punca dari Rongga Mulut</h3>
+                    <p>Peneliti dari Universitas Jember berhasil memanfaatkan jaringan rongga mulut sebagai sumber sel punca mesenkimal. Sumber sel punca ini meliputi:</p>
+                    <ul>
+                        <li>Pulpa gigi (bagian dalam gigi)</li>
+                        <li>Ligamen periodontal (jaringan penyangga gigi)</li>
+                        <li>Gingiva (jaringan gusi)</li>
+                    </ul>
+                    
+                    <p>Keunggulan metode ini adalah prosedur yang minim invasif (hanya memerlukan pencabutan gigi atau biopsi kecil) dan bebas dari kontroversi etika karena tidak melibatkan embrio manusia.</p>
+                    
+                    <div class="diagram-container">
+                        <div class="tooltip">
+                            <img src="https://via.placeholder.com/500x300.png?text=Diagram+Sel+Punca+Rongga+Mulut" alt="Diagram Sel Punca Rongga Mulut" class="diagram">
+                            <span class="tooltiptext">Diagram sumber sel punca dari jaringan rongga mulut</span>
+                        </div>
+                        <p class="diagram-caption">Gambar 2: Sumber sel punca dari jaringan rongga mulut</p>
+                    </div>
+                    
+                    <p>Sel punca dari rongga mulut memiliki kemampuan proliferasi yang tinggi dan potensi diferensiasi menjadi berbagai jenis sel, termasuk sel tulang, saraf, dan lemak. Ini menjadikannya kandidat ideal untuk terapi regeneratif.</p>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2>Eksperimen 2 – iPSC dari Tali Pusat</h2>
+                
+                <div class="experiment">
+                    <h3>iPSC Aman dari Sel Mesenkimal Tali Pusat</h3>
+                    <p>Tim peneliti Indonesia berhasil menghasilkan induced Pluripotent Stem Cells (iPSC) "footprint-free" dari sel mesenkimal tali pusat dengan metode RNA tanpa virus. Teknologi ini lebih aman dan sesuai dengan regulasi internasional.</p>
+                    
+                    <p>Keunggulan utama penelitian ini:</p>
+                    <ul>
+                        <li>Tidak menggunakan virus sebagai vektor (lebih aman)</li>
+                        <li>Tidak meninggalkan "jejak" genetik pada sel hasil reprogramming</li>
+                        <li>Sumber sel dari tali pusat yang biasanya dibuang setelah kelahiran</li>
+                        <li>Proses yang lebih efisien dan terkontrol</li>
+                    </ul>
+                    
+                    <div class="diagram-container">
+                        <div class="tooltip">
+                            <img src="https://via.placeholder.com/550x350.png?text=Proses+Reprogramming+Sel+Tali+Pusat" alt="Proses Reprogramming Sel Tali Pusat" class="diagram">
+                            <span class="tooltiptext">Diagram proses reprogramming sel mesenkimal menjadi iPSC</span>
+                        </div>
+                        <p class="diagram-caption">Gambar 3: Proses konversi sel mesenkimal tali pusat menjadi iPSC</p>
+                    </div>
+                    
+                    <p>iPSC dari tali pusat ini memiliki potensi besar untuk pengobatan personal karena bisa dikembangkan menjadi berbagai jenis sel sesuai kebutuhan pasien, dengan risiko penolakan imun yang minimal.</p>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2>Diagram Pendukung</h2>
+                
+                <p>Berikut diagram yang menunjukkan proses diferensiasi sel punca dari keadaan pluripoten menjadi berbagai jenis sel khusus:</p>
+                
+                <div class="diagram-container">
+                    <div class="tooltip">
+                        <img src="https://via.placeholder.com/600x400.png?text=Diagram+Diferensiasi+Sel+Punca" alt="Diagram Diferensiasi Sel Punca" class="diagram">
+                        <span class="tooltiptext">Diagram jalur diferensiasi sel punca</span>
+                    </div>
+                    <p class="diagram-caption">Gambar 4: Jalur diferensiasi sel punca pluripoten</p>
+                </div>
+                
+                <p>Keterangan jalur diferensiasi:</p>
+                <ul>
+                    <li><strong>Ektoderm:</strong> Sel saraf, epidermis, kelenjar</li>
+                    <li><strong>Mesoderm:</strong> Sel otot, tulang, darah, jantung</li>
+                    <li><strong>Endoderm:</strong> Sel paru-paru, pankreas, hati</li>
+                </ul>
+                
+                <p>Kemampuan diferensiasi ini yang membuat sel punca sangat berharga untuk penelitian dan terapi medis.</p>
+            </section>
+            
+            <section class="section">
+                <h2>Pro & Kontra Riset Sel Punca</h2>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>Keuntungan</h4>
+                        <ul>
+                          
+                            <li>Potensi menyembuhkan penyakit degeneratif seperti Alzheimer, Parkinson, dan diabetes</li>
+                            <li>Pemanfaatan sumber etis (tali pusat, rongga mulut) menghindari kontroversi embrio</li>
+                            <li>Revolusi dalam pengobatan personal dan regeneratif</li>
+                            <li>Pengurangan kebutuhan transplantasi organ donor</li>
+                            <li>Kemajuan dalam pemahaman perkembangan manusia dan penyakit</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="cons">
+                        <h4>Tantangan</h4>
+                        <ul>
+                            <li>Risiko medis seperti pembentukan tumor atau diferensiasi tak terkendali</li>
+                            <li>Biaya penelitian dan terapi yang sangat tinggi</li>
+                            <li>Akses terbatas untuk masyarakat umum</li>
+                            <li>Isu etika pada penggunaan sel punca embrionik</li>
+                            <li>Regulasi yang kompleks dan berbeda di tiap negara</li>
+                            <li>Ketidakpastian jangka panjang efek pengobatan</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <p>Perdebatan etika terutama berkisar pada sumber sel punca embrionik, meskipun perkembangan teknologi seperti iPSC mulai memberikan alternatif yang lebih diterima secara moral.</p>
+            </section>
+            
+            <section class="section">
+                <h2>Kesimpulan dari Pembelajaran Kelas</h2>
+                
+                <p>Berdasarkan penelitian dan diskusi kelas, dapat disimpulkan bahwa:</p>
+                
+                <ul>
+                    <li>Sel punca memiliki potensi revolusioner di bidang kesehatan regeneratif dengan kemampuan untuk mengganti atau memperbaiki jaringan yang rusak.</li>
+                    <li>Pengembangan sumber sel punca yang etis (seperti dari rongga mulut dan tali pusat) serta teknologi yang aman (seperti iPSC tanpa virus) adalah kunci untuk meminimalkan risiko dan kontroversi.</li>
+                    <li>Faktor kesehatan dan etika harus dipertimbangkan secara seimbang. Riset sel punca bisa meningkatkan kualitas hidup manusia secara signifikan, tetapi memerlukan batasan moral yang jelas dan regulasi ketat.</li>
+                    <li>Kolaborasi antara ilmuwan, ahli etika, regulator, dan masyarakat diperlukan untuk memastikan perkembangan teknologi ini memberikan manfaat maksimal dengan risiko minimal.</li>
+                    <li>Edukasi publik yang memadai tentang sel punca penting untuk menghindari kesalahpahaman dan memastikan keputusan yang informasional terkait terapi berbasis sel punca.</li>
+                </ul>
+                
+                <p>Dengan pertimbangan yang matang, riset sel punca dapat menjadi harapan baru untuk pengobatan berbagai penyakit yang saat ini belum ada obatnya.</p>
+            </section>
+        </main>
+        
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+        
+        <!-- Footer -->
+        <footer class="lkpd-footer">
+            <h3>Sumber Referensi</h3>
+            
+            <div class="references">
+                <h4>Daftar Pustaka:</h4>
+                <ul>
+                    <li>Universitas Jember. (2022). "Pemanfaatan Sel Punca dari Rongga Mulut untuk Terapi Regeneratif". unej.ac.id</li>
+                    <li>National Institutes of Health. (2023). "Recent Advances in Footprint-Free iPSC Technology". pubmed.ncbi.nlm.nih.gov</li>
+                    <li>Alodokter. (2023). "Memahami Potensi dan Risiko Terapi Sel Punca". alodokter.com</li>
+                    <li>Journal of Regenerative Medicine. (2023). "Ethical Sources of Mesenchymal Stem Cells".</li>
+                    <li>Kementerian Kesehatan RI. (2022). "Panduan Riset Sel Punca di Indonesia".</li>
+                </ul>
+            </div>
+            
+            <p style="margin-top: 15px; font-style: italic;">"LKPD ini dibuat untuk pembelajaran IPA dan bukan sebagai saran medis. Seluruh gambar diagram hanya ilustrasi."</p>
+        </footer>
+    </div>
+    
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">↑</div>
+    
+    <script>
+        // Back to Top Button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Animation on scroll
+        const sections = document.querySelectorAll('.section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Make student info editable
+        const editableSpans = document.querySelectorAll('[contenteditable="true"]');
+        
+        editableSpans.forEach(span => {
+            span.addEventListener('focus', function() {
+                if (this.textContent === '[Isi Nama Peserta Didik]' || 
+                    this.textContent === '[Kelas]' || 
+                    this.textContent === '[Tanggal Pengumpulan]') {
+                    this.textContent = '';
+                }
+            });
+            
+            span.addEventListener('blur', function() {
+                if (this.textContent.trim() === '') {
+                    if (this.parentElement.querySelector('strong').textContent.includes('Nama')) {
+                        this.textContent = '[Isi Nama Peserta Didik]';
+                    } else if (this.parentElement.querySelector('strong').textContent.includes('Kelas')) {
+                        this.textContent = '[Kelas]';
+                    } else if (this.parentElement.querySelector('strong').textContent.includes('Tanggal')) {
+                        this.textContent = '[Tanggal Pengumpulan]';
+                    }
+                }
+            });
+        });
+        
+        // Print functionality
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+        
+        // Tooltip enhancement
+        const tooltips = document.querySelectorAll('.tooltip');
+        
+        tooltips.forEach(tooltip => {
+            tooltip.addEventListener('mouseenter', function() {
+                const tooltipText = this.querySelector('.tooltiptext');
+                tooltipText.style.visibility = 'visible';
+                tooltipText.style.opacity = '1';
+            });
+            
+            tooltip.addEventListener('mouseleave', function() {
+                const tooltipText = this.querySelector('.tooltiptext');
+                tooltipText.style.visibility = 'hidden';
+                tooltipText.style.opacity = '0';
+            });
+        });
+    </script>
+</body>
+</html>
